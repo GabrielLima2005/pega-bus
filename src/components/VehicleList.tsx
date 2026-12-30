@@ -26,6 +26,8 @@ export function VehicleList({ arrivals, loading }: Props) {
 
   const visible = arrivals.slice(0, MAX_VISIBLE);
   const hidden = arrivals.length - visible.length;
+  const firstAccessible = arrivals.findIndex((arrival) => arrival.accessible);
+  const accessibleLater = firstAccessible >= MAX_VISIBLE ? arrivals[firstAccessible] : null;
 
   return (
     <View style={styles.list}>
@@ -48,6 +50,11 @@ export function VehicleList({ arrivals, loading }: Props) {
           {index === 0 ? <Text style={styles.nextLabel}>PRÓXIMO</Text> : null}
         </View>
       ))}
+      {accessibleLater ? (
+        <Text style={styles.hint}>
+          Próximo veículo acessível: {accessibleLater.vehicleId} às {accessibleLater.predictedTime}
+        </Text>
+      ) : null}
       {hidden > 0 ? <Text style={styles.hint}>+{hidden} veículo(s) depois desses.</Text> : null}
     </View>
   );
